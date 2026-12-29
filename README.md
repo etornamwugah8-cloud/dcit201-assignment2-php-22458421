@@ -7,14 +7,9 @@
 
 ## About the Project
 
-This project contains my solutions to the four questions in the DCIT 201 PHP OOP assignment. Each question focuses on one of the main concepts we have studied:
+This project contains my work on the four questions for DCIT 201 Assignment 2. The questions cover the four main OOP principles: encapsulation, inheritance, polymorphism and abstraction.
 
-- Question 1: Encapsulation
-- Question 2: Inheritance
-- Question 3: Polymorphism
-- Question 4: Abstraction
-
-Each question has its own folder and a separate `index.php` file for testing.
+Each question is in its own folder, with an `index.php` file used to test the program.
 
 ## Folder Structure
 
@@ -30,11 +25,11 @@ dcit201-assignment2-php-22458421/
 └── README.md
 ```
 
-## Running the Programs
+## How to Run the Programs
 
-I used PHP 8.5.14 to run and test the programs.
+I used PHP 8.5.14 to run the programs.
 
-To run them, open PowerShell in the main project folder and use these commands:
+Open PowerShell in the main project folder and run:
 
 ```powershell
 C:\php\php.exe q1-encapsulation/index.php
@@ -47,150 +42,157 @@ C:\php\php.exe q4-abstraction/index.php
 
 ### Question 1: Encapsulation
 
-This program creates a student record and stores the student's course scores. I also tested what happens when invalid scores or course codes are entered, when a course is added twice, and when someone tries to access private data.
+The program creates a student record, adds course scores and checks invalid entries. It also calculates the average, assigns grades and tests the protection of private and readonly properties.
 
 ```text
-Student: Etornam Wugah
+STUDENT ACADEMIC RECORD
+-----------------------
 Student ID: 12345678
+Student Name: Etornam Wugah
 
-Course Scores:
-DCIT 201: 85
-MATH 223: 76
-STAT 211: 68
-DCIT 205: 55
+ADDING COURSE SCORES
+bool(true)
+bool(true)
+bool(true)
+bool(true)
 
+TESTING INVALID ENTRIES
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+
+ACADEMIC SUMMARY
+Number of Courses: 4
 Average Score: 71
 
-Grades:
+COURSE GRADES
 DCIT 201: A
 MATH 223: B+
 STAT 211: C+
 DCIT 205: D+
+DCIT 299: N/A
 
-Invalid score rejected.
-Duplicate course rejected.
-Invalid course code rejected.
-Negative score rejected.
-Empty name rejected.
-Private scores cannot be accessed directly.
-Readonly student ID cannot be modified.
+TESTING ENCAPSULATION
+Empty name rejected: Name cannot be empty.
+Private scores protected: Cannot access private property StudentRecord::$scores
+Readonly ID protected: Cannot modify readonly property StudentRecord::$studentId
 ```
+
+**In your README: Explain the difference between private and readonly, and why studentId is public and readonly while scores is private.**
+
+The `private` keyword controls access to a property. It means the property can only be accessed directly inside the class where it was declared.
+
+The `readonly` keyword prevents a property from being changed after it has been initialized.
+
+I made `studentId` public and readonly because it needs to be accessible outside the class, but it should not be changed after the student record is created. The scores are private because they should only be accessed and modified through the methods provided by the class.
 
 ### Question 2: Inheritance
 
-For this question, I used a parent `Product` class and created child classes for food items and electronic items. `SmartPhone` also inherits from `ElectronicItem`.
+I created a parent `Product` class and used it to create `FoodItem` and `ElectronicItem` classes. The `SmartPhone` class extends `ElectronicItem`.
 
 ```text
-Food Items:
-Rice: Expired
-Milk: Not expired
+CAMPUS SHOP PRODUCT SYSTEM
+--------------------------
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry: 2026-12-20
+Milk Powder (FD-002) - GHS 85.00 | Expiry: 2027-06-30
+Rice expired: Yes
+Milk expired: No
+HP Laptop (EL-001) - GHS 4500.00 | Warranty: 24 months
+Samsung Galaxy (EL-002) - GHS 3200.00 | Warranty: 12 months | Storage: 256GB
 
-Electronic Items:
-HP Laptop
-Price: 4500
-Warranty: 24 months
+AFTER 10% PHONE DISCOUNT
+Samsung Galaxy (EL-002) - GHS 2880.00 | Warranty: 12 months | Storage: 256GB
 
-Samsung Galaxy
-Price: 3200
-Warranty: 12 months
-Storage: 256GB
+INHERITANCE CHECKS
+SmartPhone is ElectronicItem: Yes
+SmartPhone is Product: Yes
+SmartPhone parent class: ElectronicItem
 
-After 10% discount:
-Samsung Galaxy: 2880
-
-SmartPhone is an ElectronicItem: Yes
-SmartPhone is a Product: Yes
-Parent class of SmartPhone: ElectronicItem
-
+PRIVATE PROPERTY CHECK
 SKU is private: Yes
 ```
 
-### Question 3: Polymorphism
+**In your README: Explain why SmartPhone can use `$this->name` but not `$this->sku`. Then try to override getSku() in FoodItem, paste the error and explain it.**
 
-This question uses different payment classes. They all implement the same `PaymentMethod` interface, but each one calculates its payment fee differently.
+The `name` property is protected, so it can be accessed by the child classes that inherit from `Product`. The `sku` property is private, so it can only be accessed directly inside the `Product` class. A child class can still access the SKU through the public `getSku()` method.
 
-```text
-Payment Method: MTN Mobile Money
-Amount: GHS 200.00
-Fee: GHS 2.00
-Total: GHS 202.00
-
-Payment Method: Card Payment
-Amount: GHS 200.00
-Fee: GHS 5.00
-Total: GHS 205.00
-
-Payment Method: Cash Payment
-Amount: GHS 200.00
-Fee: GHS 0.00
-Total: GHS 200.00
-
-Payment Method: Bank Transfer
-Amount: GHS 200.00
-Fee: GHS 3.50
-Total: GHS 203.50
-
-Total Fees: GHS 10.50
-
-Invalid mobile money number rejected.
-```
-
-### Question 4: Abstraction
-
-I used an abstract `ReportExporter` class to handle the general report exporting process. The CSV and Markdown classes provide their own formatting. The program creates both reports and saves them in the `output` folder.
+When I tried to override `getSku()` in `FoodItem`, PHP produced this error:
 
 ```text
-CSV Report Generated
-Markdown Report Generated
-
-Both reports saved successfully.
-
-ReportExporter is abstract and cannot be instantiated directly.
+PHP Fatal error: Cannot override final method Product::getSku()
 ```
 
-## Questions and Answers
-
-### Question 1: Encapsulation
-
-**Why is studentId public readonly while scores are private?**
-
-The student ID needs to be accessible, but it should not be changed after the student record is created. The scores are private so they cannot be changed directly from outside the class.
-
-**How does encapsulation protect the student record?**
-
-It controls how the data is accessed and changed. For example, the `addScore()` method checks that a score is valid before adding it.
-
-### Question 2: Inheritance
-
-**Why is name protected while SKU is private?**
-
-The name is protected so child classes can use it. The SKU is private, so it can only be accessed inside the Product class through its getter method.
-
-**What happens if a child class tries to override a final method?**
-
-PHP will produce a fatal error because a final method cannot be overridden.
+This happens because `getSku()` was declared as a `final` method in the parent class. A final method cannot be overridden by a child class.
 
 ### Question 3: Polymorphism
 
-**How does the checkout function demonstrate polymorphism?**
+The four payment classes implement the same `PaymentMethod` interface. Each payment method calculates its own fee, but they can all be handled by the same `checkout()` function.
 
-The checkout function accepts different payment objects through the same interface. Each payment class has its own way of calculating the fee, but they can all be used with the same function.
+```text
+CAMPUS SHOP PAYMENT CHECKOUT
+----------------------------
+MTN Mobile Money (0241234567) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
+Card ending in 3456 | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
+Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
+Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
 
-**How can another payment method be added without changing checkout?**
+TOTAL FEES: GHS 10.50
 
-I can create another class that implements the `PaymentMethod` interface and defines the required methods. The checkout function does not need to be changed.
+INVALID MOBILE MONEY TEST
+Rejected: Phone number must contain 10 digits and start with 0.
+```
+
+**In your README: Explain how checkout() gives a different result for each object although its code never changes. Say what you would need to add, and what you would not need to change, to support a new payment type such as a gift voucher.**
+
+The `checkout()` function accepts objects that implement the `PaymentMethod` interface. Each payment class has its own implementation of `getName()` and `getFee()`. This is why the same function can produce different results depending on the payment object passed to it.
+
+To add a gift voucher, I would create a new `GiftVoucher` class that implements the `PaymentMethod` interface and provides the required methods. I would not need to change the existing `checkout()` function.
 
 ### Question 4: Abstraction
 
-**Why is the export method final while formatHeader and formatRow are abstract?**
+I used an interface, a trait and an abstract class to build the report exporting system. The CSV and Markdown exporters follow the same general process but format the reports differently.
 
-The export method handles the main exporting process, so I made it final to prevent child classes from changing it. The formatting methods are abstract because each exporter needs to implement them differently.
+```text
+REPORT EXPORT SYSTEM
+--------------------
 
-**What is the difference between an interface, an abstract class, and a trait?**
+CSV REPORT:
+"Student Scores Report"
+Student,Course,Score
+"Etornam Wugah","DCIT 201","85"
+"Ama Mensah","MATH 223","76"
+"Kojo Asante","STAT 211","68"
 
-An interface specifies methods a class must implement. An abstract class can have both normal methods and methods that child classes must implement. A trait allows methods to be reused in different classes.
+Records: 3
+Generated on 2026-12-29
+MARKDOWN REPORT:
+# Student Scores Report
+
+| Student | Course | Score |
+| --- | --- | --- |
+| Etornam Wugah | DCIT 201 | 85 |
+| Ama Mensah | MATH 223 | 76 |
+| Kojo Asante | STAT 211 | 68 |
+
+Records: 3
+Generated on 2026-12-29
+SAVING REPORTS:
+C:\Users\DELL\Desktop\dcit201-assignment2-php-22458421\q4-abstraction/output/student-scores.csv
+C:\Users\DELL\Desktop\dcit201-assignment2-php-22458421\q4-abstraction/output/student-scores.md
+
+ABSTRACT CLASS TEST:
+Cannot instantiate abstract class: Cannot instantiate abstract class ReportExporter
+```
+
+**In your README: Explain why export() is final while formatHeader() and formatRow() are abstract. Compare the roles of the interface, the abstract class and the trait in your solution.**
+
+The `export()` method is final because the main exporting process should remain the same for all exporters. The `formatHeader()` and `formatRow()` methods are abstract because each exporter needs to provide its own way of formatting the report.
+
+The interface defines the methods that a class must implement. The abstract class contains the common exporting process and the methods that child classes must complete. The trait provides the timestamp method, which can be reused in the class.
 
 ## AI Usage
 
-I used AI tools to help me understand some PHP OOP concepts and troubleshoot errors while working on the questions. I also used them to get explanations of some parts of the code. I ran and tested the programs during development.
+I used AI to explain some PHP concepts and help me understand and troubleshoot errors encountered while working on the assignment.
+
 
